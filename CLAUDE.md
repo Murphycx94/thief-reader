@@ -12,17 +12,22 @@
 
 ### 核心文件结构
 
-- **`extension.js`** - 主要逻辑文件，包含所有核心功能
-- **`package.json`** - 插件配置文件，定义命令和依赖
-- **`README.md`** - 详细的使用文档
-- **`main-icon.png`** - 侧边栏图标
+TypeScript（strict），源码在 `src/`，编译输出到 `out/`（入口 `out/src/extension.js`）。
 
-### 主要类结构
+- **`src/extension.ts`** - 入口：创建控制器、注册命令和侧边栏
+- **`src/parsers/`** - 纯函数：`encoding.ts`（UTF-8/UTF-16/GB18030）、`chapters.ts`（章节识别与兜底分段，`chapterText` 是偏移量的唯一依据）、`html.ts`、`pdf.ts`、`epub.ts`、`index.ts`（`loadDocument`）
+- **`src/reader/session.ts`** - 不可变阅读状态 `SessionState` 及纯函数 reducer（翻页、切章、切文件）
+- **`src/reader/readerController.ts`** - 协调状态栏、保存（防抖）、懒加载解析、预览面板，实现 `SidebarActions`
+- **`src/storage/`** - `records.ts`（持久化记录校验）、`storage.ts`（globalState + 粘贴全文文件）、`migration.ts` + `legacyChapters.ts`（旧版进度迁移，`legacyChapters.ts` 不要修改）
+- **`src/views/`** - 侧边栏、章节预览面板、`webviewHtml.ts`（CSP + nonce）、`messages.ts`（webview 消息校验）
+- **`media/`** - webview 前端 CSS/JS，动态内容只能用 `textContent` 渲染
+- **`test/unit/`** - node:test 单元测试；`test/suite/` - VSCode 集成测试
 
-1. **`AltKeyManager`** - 管理 Alt 键状态
-2. **`ScrollWheelHandler`** - 处理滚动事件
-3. **`FloatingWindowManager`** - 管理章节预览弹窗
-4. **`ThiefReaderProvider`** - 主要提供者类，管理整体功能
+### 约定
+
+- 修改章节切分规则时必须递增 `constants.ts` 中的 `CHAPTER_SCHEMA`，旧进度才会迁移
+- webview HTML 只能是静态内容，数据通过 postMessage 传递，消息须在 `messages.ts` 校验
+- 日志用 `Logger`（输出面板），不要用 `console`
 
 ## 核心功能
 
@@ -40,14 +45,15 @@
 - 透明度调节
 
 ### 快捷操作
-- `Alt + 左/右方向键`：逐字滑动（10字符）
-- `Alt + Shift + 左/右`：快速翻页（80字符）
+- `Alt + 左/右方向键`：翻页（显示长度的 80%，即 64 字符）
+- `Alt + Shift + 左/右`：上一章 / 下一章
 - `Shift + 空格`：显示/隐藏内容
 
 ## 技术依赖
 
 - `pdf-parse` - PDF 文件解析
 - `epub2` - EPUB 文件解析
+- `iconv-lite` - GBK / UTF-16 解码
 - VSCode Extension API - 插件框架
 
 ## 开发注意事项
@@ -60,13 +66,15 @@
 ## 调试和测试
 
 项目配置了完整的调试环境：
-- `.vscode/launch.json` - 调试配置
-- `jsconfig.json` - JavaScript 项目配置
-- `eslint.config.mjs` - 代码规范配置
+- `.vscode/launch.json` - 调试配置（启动前自动 `npm run compile`）
+- `tsconfig.json` - TypeScript 配置
+- `eslint.config.mjs` - 代码规范配置（typescript-eslint）
+
+常用命令：`npm run compile`、`npm run lint`、`npm run test:unit`、`npm run coverage`、`npm test`（集成测试）
 
 ## 当前状态
 
-版本：0.0.10，积极开发中，最近更新了章节预览弹窗和透明度控制功能。
+版本：0.0.10，已从单文件 JS 重构为 TypeScript 模块化结构（见 CHANGELOG「未发布」）。
 
 ## Claude 助手使用指南
 

@@ -2,18 +2,22 @@
   "name": "thief-reader",
   "displayName": "thief-reader",
   "description": "一个隐蔽的 VSCode 阅读器插件，支持 PDF、TXT、EPUB，使用 Alt + 方向键在状态栏中低调阅读",
-	"version": "0.0.10",
+  "version": "0.1.0",
   "publisher": "neroneroffy",
   "icon": "main-icon.png",
   "repository": "https://github.com/neroneroffy/thief-reader",
   "author": {
     "name": "neroneroffy",
-
     "url": "https://github.com/neroneroffy"
   },
   "license": "MIT",
   "keywords": [
-    "vscode", "extension", "reader", "pdf", "txt", "epub"
+    "vscode",
+    "extension",
+    "reader",
+    "pdf",
+    "txt",
+    "epub"
   ],
   "engines": {
     "vscode": "^1.85.0"
@@ -21,71 +25,100 @@
   "categories": [
     "Other"
   ],
-  "main": "./extension.js",
+  "main": "./out/src/extension.js",
   "contributes": {
-    "commands": [{
-      "command": "thief-reader.open",
-      "title": "thief-reader: 打开"
-    }, {
-      "command": "thief-reader.previousPage",
-      "title": "thief-reader: 上一页"
-    }, {
-      "command": "thief-reader.nextPage",
-      "title": "thief-reader: 下一页"
-    }, {
-      "command": "thief-reader.scrollLeft",
-      "title": "thief-reader: 向左滑动"
-    }, {
-      "command": "thief-reader.scrollRight",
-      "title": "thief-reader: 向右滑动"
-    }, {
-      "command": "thief-reader.toggleVisibility",
-      "title": "thief-reader: 切换状态栏文字显示/隐藏"
-    }, {
-      "command": "thief-reader.toggleChapterPreview",
-      "title": "thief-reader: 切换章节预览"
-    }, {
-      "command": "thief-reader.showHoverPreview",
-      "title": "thief-reader: 显示悬停预览"
-    }, {
-      "command": "thief-reader.hideHoverPreview",
-      "title": "thief-reader: 隐藏悬停预览"
-    }],
-    "keybindings": [{
-      "command": "thief-reader.previousPage",
-      "key": "alt+shift+left"
-    }, {
-      "command": "thief-reader.nextPage",
-      "key": "alt+shift+right"
-    }, {
-      "command": "thief-reader.scrollLeft",
-      "key": "alt+left"
-    }, {
-      "command": "thief-reader.scrollRight",
-      "key": "alt+right"
-    }, {
-      "command": "thief-reader.toggleChapterPreview",
-      "key": "shift+space"
-    }, {
-      "command": "thief-reader.showHoverPreview",
-      "key": "ctrl+alt+h"
-    }, {
-      "command": "thief-reader.hideHoverPreview",
-      "key": "ctrl+alt+shift+h"
-    }],
+    "commands": [
+      {
+        "command": "thief-reader.open",
+        "title": "thief-reader: 打开"
+      },
+      {
+        "command": "thief-reader.previousPage",
+        "title": "thief-reader: 上一页"
+      },
+      {
+        "command": "thief-reader.nextPage",
+        "title": "thief-reader: 下一页"
+      },
+      {
+        "command": "thief-reader.previousChapter",
+        "title": "thief-reader: 上一章"
+      },
+      {
+        "command": "thief-reader.nextChapter",
+        "title": "thief-reader: 下一章"
+      },
+      {
+        "command": "thief-reader.toggleVisibility",
+        "title": "thief-reader: 切换状态栏文字显示/隐藏"
+      },
+      {
+        "command": "thief-reader.toggleChapterPreview",
+        "title": "thief-reader: 切换章节预览"
+      },
+      {
+        "command": "thief-reader.showHoverPreview",
+        "title": "thief-reader: 显示悬停预览"
+      },
+      {
+        "command": "thief-reader.hideHoverPreview",
+        "title": "thief-reader: 隐藏悬停预览"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "thief-reader.previousChapter",
+        "key": "alt+shift+left",
+        "when": "thief-reader.hasContent"
+      },
+      {
+        "command": "thief-reader.nextChapter",
+        "key": "alt+shift+right",
+        "when": "thief-reader.hasContent"
+      },
+      {
+        "command": "thief-reader.previousPage",
+        "key": "alt+left",
+        "when": "thief-reader.hasContent"
+      },
+      {
+        "command": "thief-reader.nextPage",
+        "key": "alt+right",
+        "when": "thief-reader.hasContent"
+      },
+      {
+        "command": "thief-reader.toggleVisibility",
+        "key": "shift+space",
+        "when": "thief-reader.hasContent"
+      },
+      {
+        "command": "thief-reader.showHoverPreview",
+        "key": "ctrl+alt+h",
+        "when": "thief-reader.hasContent"
+      },
+      {
+        "command": "thief-reader.hideHoverPreview",
+        "key": "ctrl+alt+shift+h",
+        "when": "thief-reader.hasContent"
+      }
+    ],
     "viewsContainers": {
-      "activitybar": [{
-        "id": "thief-reader-explorer",
-        "title": "thief-reader",
-        "icon": "main-icon.png"
-      }]
+      "activitybar": [
+        {
+          "id": "thief-reader-explorer",
+          "title": "thief-reader",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
     },
     "views": {
-      "thief-reader-explorer": [{
-        "id": "thief-reader-main",
-        "name": "thief-reader 主界面",
-        "type": "webview"
-      }]
+      "thief-reader-explorer": [
+        {
+          "id": "thief-reader-main",
+          "name": "thief-reader 主界面",
+          "type": "webview"
+        }
+      ]
     },
     "configuration": {
       "title": "thief-reader",
@@ -96,25 +129,41 @@
           "minimum": 5,
           "maximum": 100,
           "description": "状态栏文字区域的透明度 (5-100)"
+        },
+        "thief-reader.popupTextOpacity": {
+          "type": "number",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 100,
+          "description": "章节预览弹窗文字的透明度 (10-100)"
         }
       }
     }
   },
   "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
     "lint": "eslint .",
-    "pretest": "npm run lint",
+    "pretest": "npm run compile && npm run lint",
+    "test:unit": "npm run compile && node --test \"out/test/unit/**/*.test.js\"",
+    "coverage": "npm run compile && node --test --experimental-test-coverage --test-coverage-exclude=\"out/test/**\" \"out/test/unit/**/*.test.js\"",
     "test": "vscode-test"
   },
   "dependencies": {
-    "pdf-parse": "^1.1.1",
-    "epub2": "^3.0.2"
+    "epub2": "^3.0.2",
+    "iconv-lite": "^0.7.3",
+    "pdf-parse": "^1.1.1"
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
+    "@types/vscode": "~1.85.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
     "eslint": "^9.36.0",
-    "@vscode/test-cli": "^0.0.11",
-    "@vscode/test-electron": "^2.5.2"
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
